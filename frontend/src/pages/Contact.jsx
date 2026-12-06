@@ -56,7 +56,7 @@ const Contact = () => {
             <div>
               <span className="text-xs text-slate-500 font-semibold block uppercase">Call or Text</span>
               <a href="https://shorturl.at/XcWTo" target='blank' className="text-sm font-bold text-[#031853] hover:text-[#FFBD00] transition">
-               +234 (080) 732-12619
+               +234 (807)-321-2619
               </a>
             </div>
           </div>

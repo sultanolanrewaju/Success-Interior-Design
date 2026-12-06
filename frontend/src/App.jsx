@@ -9,12 +9,15 @@ import NotFound from './pages/NotFound'
 import Home from './pages/Home'
 import AddBlinds from './pages/AddBlinds'
 import Booking from './pages/Booking'
+import Login from './components/Login'
+
 function App() {
 return(    
 <>
     <Routes>
       <Route path="/" element={<Home/>}/>
   <Route path="/add" element={<AddBlinds/>}/>
+  <Route path="/login" element={<Login/>}/>
   <Route path="/blinds" element={<Blinds/>}/>
   <Route path="/about" element={<About/>}/>
   <Route path="/contact" element={<Contact/>}/>

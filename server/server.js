@@ -4,10 +4,13 @@ import dotenv from "dotenv/config"
 import { ConnectDB } from "./config/db.js"
 import ProductRoutes from "./routes/ProductsRoutes.js"
 import BookingRoutes from "./routes/BookingRoutes.js"
-
+import AdminRoute from "./routes/AdminRoute.js"
 
 const app = express()
 const PORT = process.env.PORT
+
+  console.log(process.env.ADMIN_PASSWORD_HASH);
+
 
 app.use(express.json())
 const allowedOrigins = [
@@ -34,7 +37,7 @@ app.use(cors({
 
 app.use("/api/products",ProductRoutes)
 app.use("/api/bookings",BookingRoutes)
-
+app.use("/api/admin",AdminRoute)
 
 
 app.get("/",(req,res)=>{

@@ -1,0 +1,20 @@
+info:
+  name: Admin Route
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8080/api/products
+  body:
+    type: multipart-form
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbiI6dHJ1ZSwiaWF0IjoxNzk2NTk0ODk4LCJleHAiOjE3OTY3Njc2OTh9.A2AkW05GGRz8AgINFyF0FvsUccBU8XxEzy2pCu2uEP0
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

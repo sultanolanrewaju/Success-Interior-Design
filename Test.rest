@@ -1,0 +1,16 @@
+GET http://localhost:8080/api/products
+
+###
+
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbiI6dHJ1ZSwiaWF0IjoxNzk2NTk0ODk4LCJleHAiOjE3OTY3Njc2OTh9.A2AkW05GGRz8AgINFyF0FvsUccBU8XxEzy2pCu2uEP0
+
+  {
+      "title": "SultanStyle",
+      "image": "sulty.jpg",
+      "category": "Toilet",
+      "features": ["sunshade","waterproof"],
+      "description": "It blocks the screen from the water speckle"
+    }
+
