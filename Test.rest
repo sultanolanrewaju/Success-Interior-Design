@@ -2,11 +2,22 @@ GET http://localhost:8080/api/products
 
 ###
 
-POST http://localhost:8080/api/products
+POST https://success-interior-design-1.onrender.com/api/admin
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbiI6dHJ1ZSwiaWF0IjoxNzk2NTk0ODk4LCJleHAiOjE3OTY3Njc2OTh9.A2AkW05GGRz8AgINFyF0FvsUccBU8XxEzy2pCu2uEP0
 
-  {
+{
+  "email":"vcentsuccess@gmail.com",
+  "password":"sultan123"
+}
+
+
+###
+
+POST https://success-interior-design-1.onrender.com/api/products
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbiI6dHJ1ZSwiaWF0IjoxNzk2NjEyNzI1LCJleHAiOjE3OTY3ODU1MjV9.AkedLkMdJJEQ_dilhjsuJdeoj_pdEmKHhm_oISvAiRg
+   
+     {
       "title": "SultanStyle",
       "image": "sulty.jpg",
       "category": "Toilet",
@@ -14,3 +25,4 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbiI6dHJ1ZSwia
       "description": "It blocks the screen from the water speckle"
     }
 
+  
