@@ -2,11 +2,17 @@ import multer from "multer";
 import { v2 as cloudinary } from "cloudinary";
 import "dotenv/config";
 
+
+
+
+// Configure Cloudinary with  credentials
 cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-});
+cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+api_key: process.env.CLOUDINARY_API_KEY,
+api_secret: process.env.CLOUDINARY_API_SECRET
+})
+
+
 
 // Store file in memory temporarily as a Buffer
 const storage = multer.memoryStorage();
