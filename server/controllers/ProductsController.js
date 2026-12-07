@@ -1,5 +1,5 @@
 import Product from "../models/ProductsModel.js";
-
+import { uploadToCloudinary } from "../middlewares/ImageMiddleware.js";
 
 export const getProducts = async(req,res)=>{
     try {
@@ -39,7 +39,13 @@ export const getOneProducts = async(req,res)=>{
 export const postProducts = async(req,res)=>{
     try {
         const {title,category,features,description} = req.body;
-        const imageUrl = req.file ? req.file.path : null;
+        // const imageUrl = req.file ? req.file.path : null;
+       let imageUrl = null;
+          if (req.file) {
+      const uploadResult = await uploadToCloudinary(req.file.buffer);
+      imageUrl = uploadResult.secure_url;
+    }
+
 
         let parsedFeatures = features;
         if (typeof features === 'string') {
@@ -67,7 +73,7 @@ export const postProducts = async(req,res)=>{
         res.status(200).json({message:"Success", data:newProduct})
     } catch (error) {
           res.status(400).json({message:"Error while trying to add Blinds."})
-        console.log("Error in Products Controller.",error);
+        console.log("Error in Products Controller.",error.message);
     }
 }
 
