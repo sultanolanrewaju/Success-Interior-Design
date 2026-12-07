@@ -35,11 +35,8 @@ app.use(cors({
 
 app.use("/api/products",ProductRoutes)
 app.use("/api/bookings",BookingRoutes)
-<<<<<<< HEAD
 app.use("/api/admin",AdminRoute)
-=======
 app.use("/api/contact",ContactRoutes)
->>>>>>> origin/main
 
 
 app.get("/",(req,res)=>{

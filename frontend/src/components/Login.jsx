@@ -1,7 +1,10 @@
 import React, { useState } from 'react'
 import { Mail, Lock, ArrowRight,Eye,EyeOff } from 'lucide-react'
+import axios from "axios"
+import { useNavigate } from 'react-router-dom'
 
 function Login() {
+  const navigate = useNavigate();
   const [showError, setShowError] = useState(false)
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -29,7 +32,7 @@ function Login() {
     }
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
     e.preventDefault()
 
     if (!formData.email.trim() || !formData.password.trim()) {
@@ -48,11 +51,29 @@ function Login() {
     setError('')
     setIsSubmitting(true)
 
-    setTimeout(() => {
-      console.log('Login submitted:', formData)
-      alert('Login details submitted.')
-      setIsSubmitting(false)
-    }, 500)
+try {
+  const response = await axios.post("http://localhost:8080/api/admin",{
+    email:formData.email.trim(),
+    password:formData.password.trim()
+  })
+  
+  const token = response.data?.token
+  if(!token){
+    throw new Error("No token received!");
+  }
+localStorage.setItem('adminToken',token)
+navigate("/add")
+
+} catch (error) {
+  setShowError(true);
+  setError(error.response?.data?.message || "Uh Oh! you can't Login. Your crendentials is wrong.")
+ 
+  
+}finally{
+  setIsSubmitting(false)
+}
+
+  
   }
 
   return (
@@ -115,13 +136,13 @@ function Login() {
                 placeholder="Enter your password"
                 value={formData.password}
                 onChange={handleChange}
-                className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 placeholder-slate-400 outline-none transition-all duration-200 focus:bg-white focus:border-[#031853] focus:ring-4 focus:ring-[#031853]/10"
+                className="w-full pl-11 pr-12 py-3 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 placeholder-slate-400 outline-none transition-all duration-200 focus:bg-white focus:border-[#031853] focus:ring-4 focus:ring-[#031853]/10"
               />
               <button
       type="button"
       onClick={() => setShowPassword((prev) => !prev)}
       aria-label={showPassword ? 'Hide password' : 'Show password'}
-      className="absolute right-3.5 text-slate-400 hover:text-[#031853] transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer bg-white"
+      className="absolute right-3.5 text-slate-400 hover:text-[#031853] transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer"
     >
       {showPassword ? (
         <Eye className="w-5 h-5 transition-transform duration-200" />

@@ -89,6 +89,12 @@ const AddBlinds = () => {
         text: error.response?.data?.message || 'Failed to create product.',
         stack:error.stack
       });
+      const status = error.response?.status
+if (status === 401 || status === 403) {
+  localStorage.removeItem('adminToken')
+  navigate('/login', { replace: true })
+  return
+}
     } finally {
       setLoading(false);
     }
