@@ -57,7 +57,8 @@ try {
   const response = await axios.post("https://success-interior-design-1.onrender.com/api/admin",{
     email:formData.email.trim(),
     password:formData.password.trim()
-  })
+  },
+)
   
   const token = response.data?.token
   if(!token){

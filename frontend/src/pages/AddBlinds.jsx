@@ -71,7 +71,22 @@ const AddBlinds = () => {
       formData.append('image', imageFile);
 
       // Send POST request
-      const response = await axios.post('https://success-interior-design-1.onrender.com/api/products', formData);
+      const token = localStorage.getItem("adminToken");
+
+const response = await axios.post(
+  'https://success-interior-design-1.onrender.com/api/products/api/products',
+  formData,
+  {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }
+);
+      // const response = await axios.post('https://success-interior-design-1.onrender.com/api/products', formData,{
+      //   headers:{
+      //     Authorization:`Bearer ${token}`
+      //   }
+      // });
 
       setMessage({ type: 'success', text: 'Product created successfully!' });
       
