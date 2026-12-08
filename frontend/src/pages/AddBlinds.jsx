@@ -74,7 +74,7 @@ const AddBlinds = () => {
       const token = localStorage.getItem("adminToken");
 
 const response = await axios.post(
-  'https://success-interior-design-1.onrender.com/api/products/api/products',
+  'https://success-interior-design-1.onrender.com/api/products',
   formData,
   {
     headers: {
