@@ -3,6 +3,7 @@ import Axios from "axios"
 import Navbar from '../components/Navbar'
 import Card from '../components/Card'
 import { Data } from '../Data'
+import toast from 'react-hot-toast'
 import Footer from '../components/Footer'
 import ServiceAreaMap from '../components/ServiceAreaMap'
 import ContactFrom from '../components/ContactFrom'
@@ -30,7 +31,7 @@ const Blinds = () => {
         const response = await Axios.get(`https://success-interior-design-1.onrender.com/api/products?category=${category}`)
        setProducts(response.data.data)
     } catch (error) {
-      console.log("Error While Fetching:",error)
+      toast.error("Error While Fetching products")
     }finally{
   setIsLoading(false)
     }

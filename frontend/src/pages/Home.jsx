@@ -8,6 +8,8 @@ import { Data } from '../Data'
 import Step from '../components/Step'
 import Novalue from '../components/Novalue'
 import Loader from '../components/Loader'
+import toast from 'react-hot-toast'
+
 
 import { Ruler, Sparkles, ShieldCheck, ArrowRight } from 'lucide-react'
 import Brands from '../components/Brands'
@@ -92,9 +94,8 @@ const steps = [
       setIsLoading(true)
         const response = await Axios.get("https://success-interior-design-1.onrender.com/api/products?limit=3")
        setProducts(response.data?.data)
-       console.log(response)
     } catch (error) {
-      console.log("Error While Fetching:",error)
+      toast.error("Error While Fetching products")
     }finally{
   setIsLoading(false)
     }
