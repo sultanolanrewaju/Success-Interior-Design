@@ -64,6 +64,7 @@ try {
     throw new Error("No token received!");
   }
 localStorage.setItem('adminToken',token)
+console.log(token);
 navigate("/add")
 
 } catch (error) {

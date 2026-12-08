@@ -15,7 +15,7 @@ Content-Type: application/json
 
 POST https://success-interior-design-1.onrender.com/api/products
 Content-Type: application/json
-Authorization: Bearer yJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbiI6dHJ1ZSwiaWF0IjoxNzk2NzcyOTQyLCJleHAiOjE3OTY5NDU3NDJ9.S3ApqT73SuQhHW4LjvBbFUxuVWnjzfukqUOxC4Iwzw
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhZG1pbiI6dHJ1ZSwiaWF0IjoxNzk2NzczMzExLCJleHAiOjE3OTY5NDYxMTF9.rT_eCdcqJ1V15yE1ghvUw-9_eoCa9h94-JWtLkcb8FM
    
      {
       "title": "SultanStyle",
