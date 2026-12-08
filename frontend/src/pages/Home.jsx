@@ -88,8 +88,9 @@ const steps = [
     useEffect(()=>{
      const Fetch = async()=>{
     try {
+      http://localhost:8080/api/admin  
       setIsLoading(true)
-        const response = await Axios.get("http://localhost:8080/api/products?limit=3")
+        const response = await Axios.get("https://success-interior-design-1.onrender.com/api/products?limit=3")
        setProducts(response.data?.data)
        console.log(response)
     } catch (error) {
